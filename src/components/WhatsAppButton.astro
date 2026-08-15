@@ -1,0 +1,54 @@
+---
+import { MessageCircle } from "@lucide/astro";
+
+const message = encodeURIComponent("Hi Brew & Bean, I'd like to know more about your cafe.");
+---
+
+<a
+  id="whatsapp-fab"
+  href={`https://wa.me/?text=${message}`}
+  target="_blank"
+  rel="noreferrer"
+  aria-label="Chat with Brew and Bean on WhatsApp"
+  class="whatsapp-fab fixed bottom-3 right-3 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#1f8f5f] text-white shadow-lift transition duration-200 hover:-translate-y-1 hover:bg-[#18734d] focus-visible:shadow-[var(--focus-ring)] sm:bottom-5 sm:right-5 sm:h-14 sm:w-14"
+>
+  <MessageCircle size={24} aria-hidden="true" />
+</a>
+
+<script>
+  const whatsappFab = document.querySelector<HTMLAnchorElement>("#whatsapp-fab");
+  const clearanceTargets = Array.from(
+    document.querySelectorAll<HTMLElement>("#visit .reveal, #contact form, footer")
+  );
+
+  const syncWhatsAppClearance = () => {
+    if (!whatsappFab || window.innerWidth >= 640) {
+      whatsappFab?.classList.remove("is-parked");
+      whatsappFab?.removeAttribute("aria-hidden");
+      whatsappFab?.removeAttribute("tabindex");
+      return;
+    }
+
+    const size = whatsappFab.offsetWidth || 48;
+    const clearance = 12;
+    const buttonArea = {
+      left: window.innerWidth - clearance - size,
+      right: window.innerWidth - clearance,
+      top: window.innerHeight - clearance - size,
+      bottom: window.innerHeight - clearance
+    };
+    const overlapsContent = clearanceTargets.some((target) => {
+      const rect = target.getBoundingClientRect();
+      return rect.left < buttonArea.right && rect.right > buttonArea.left && rect.top < buttonArea.bottom && rect.bottom > buttonArea.top;
+    });
+
+    whatsappFab.classList.toggle("is-parked", overlapsContent);
+    whatsappFab.toggleAttribute("aria-hidden", overlapsContent);
+    if (overlapsContent) whatsappFab.setAttribute("tabindex", "-1");
+    else whatsappFab.removeAttribute("tabindex");
+  };
+
+  syncWhatsAppClearance();
+  window.addEventListener("scroll", syncWhatsAppClearance, { passive: true });
+  window.addEventListener("resize", syncWhatsAppClearance, { passive: true });
+</script>

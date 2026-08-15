@@ -1,0 +1,76 @@
+---
+import { Clock, Mail, MapPinned, MessageCircle } from "@lucide/astro";
+
+const whatsappMessage = encodeURIComponent("Hi Brew & Bean, I'd like to know more about your cafe.");
+---
+
+<section id="visit" class="py-16 sm:py-20 lg:py-24">
+  <div class="section-shell grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-12">
+    <div class="reveal">
+      <p class="eyebrow">Visit us</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-espresso sm:text-5xl">Find Your Corner Table</h2>
+      <p class="mt-5 max-w-xl text-lg leading-8 text-ink/72">
+        We are tucked into Hazratganj for easy coffee stops, unhurried catch-ups and late dessert plans.
+      </p>
+
+      <div class="mt-8 grid gap-4">
+        <div class="flex gap-4 rounded-2xl border border-espresso/10 bg-white/58 p-5">
+          <MapPinned size={24} class="mt-1 shrink-0 text-sage" aria-hidden="true" />
+          <div>
+            <h3 class="font-extrabold text-espresso">Brew & Bean Cafe</h3>
+            <p class="mt-1 text-ink/70">Hazratganj, Lucknow, Uttar Pradesh</p>
+          </div>
+        </div>
+        <div class="flex gap-4 rounded-2xl border border-espresso/10 bg-white/58 p-5">
+          <Clock size={24} class="mt-1 shrink-0 text-caramel" aria-hidden="true" />
+          <div>
+            <h3 class="font-extrabold text-espresso">Opening Hours</h3>
+            <p class="mt-1 text-ink/70">Monday - Sunday<br />8:00 AM - 11:00 PM</p>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a href={`https://wa.me/?text=${whatsappMessage}`} target="_blank" rel="noreferrer" class="flex gap-4 rounded-2xl border border-espresso/10 bg-white/58 p-5 transition hover:bg-white">
+            <MessageCircle size={22} class="mt-1 shrink-0 text-rosewood" aria-hidden="true" />
+            <span>
+              <span class="block font-extrabold text-espresso">WhatsApp</span>
+              <span class="mt-1 block text-ink/70">Open WhatsApp</span>
+            </span>
+          </a>
+          <a href="mailto:hello@brewandbean.in" class="flex gap-4 rounded-2xl border border-espresso/10 bg-white/58 p-5 transition hover:bg-white">
+            <Mail size={22} class="mt-1 shrink-0 text-sage" aria-hidden="true" />
+            <span>
+              <span class="block font-extrabold text-espresso">Email</span>
+              <span class="mt-1 block break-all text-ink/70">hello@brewandbean.in</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal flex min-h-[420px] flex-col overflow-hidden rounded-[1.75rem] border border-espresso/10 bg-white shadow-soft">
+      <iframe
+        title="Map showing Hazratganj, Lucknow"
+        src="https://www.google.com/maps?q=Hazratganj%2C%20Lucknow%2C%20Uttar%20Pradesh&output=embed"
+        width="800"
+        height="420"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="min-h-[340px] w-full flex-1 border-0"
+      ></iframe>
+      <div class="flex flex-col gap-4 border-t border-espresso/10 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-display text-xl font-bold text-espresso">Hazratganj, Lucknow</p>
+          <p class="mt-1 text-sm font-semibold text-ink/65">Open daily, 8:00 AM - 11:00 PM</p>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Hazratganj%2C%20Lucknow%2C%20Uttar%20Pradesh"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-espresso px-5 py-3 font-extrabold text-cream transition hover:bg-coffee"
+        >
+          Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

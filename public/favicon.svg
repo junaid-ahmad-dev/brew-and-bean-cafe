@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brew and Bean favicon">
+  <rect width="64" height="64" rx="14" fill="#4B3023"/>
+  <path d="M18 26h28v7a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12v-7Z" fill="#F7F2EA"/>
+  <path d="M46 29h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#F7F2EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 18c0-4 5-4 5-8M35 18c0-4 5-4 5-8" fill="none" stroke="#B87945" stroke-width="4" stroke-linecap="round"/>
+</svg>

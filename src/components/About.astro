@@ -1,0 +1,45 @@
+---
+import { CalendarDays, Coffee, Sparkles } from "@lucide/astro";
+
+const stats = [
+  { label: "Freshly brewed daily", icon: Coffee },
+  { label: "20+ menu favourites", icon: Sparkles },
+  { label: "Open 7 days a week", icon: CalendarDays }
+];
+---
+
+<section id="about" class="bg-oatmeal/55 py-16 sm:py-20 lg:py-24">
+  <div class="section-shell grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
+    <div class="reveal overflow-hidden rounded-[1.75rem] border border-white/70 bg-white shadow-soft">
+      <img
+        src="https://images.unsplash.com/photo-1751956066306-c5684cbcf385?auto=format&fit=crop&w=1100&q=84"
+        alt="Warm modern cafe interior in India"
+        width="1100"
+        height="900"
+        loading="lazy"
+        decoding="async"
+        class="h-[340px] w-full object-cover sm:h-[420px]"
+      />
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow">About Brew & Bean</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-espresso sm:text-5xl">More Than Just Coffee</h2>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-ink/72">
+        Brew & Bean is a neighbourhood cafe built around thoughtful coffee, fresh food and comfortable tables that
+        make conversations linger. Come by for a morning cappuccino, a waffle after class or a quiet pause between plans.
+      </p>
+
+      <div class="mt-7 grid gap-3 sm:grid-cols-3">
+        {
+          stats.map(({ label, icon: Icon }) => (
+            <div class="rounded-2xl border border-espresso/10 bg-cream/70 p-4">
+              <Icon size={22} class="text-caramel" aria-hidden="true" />
+              <p class="mt-3 text-sm font-extrabold leading-5 text-espresso">{label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

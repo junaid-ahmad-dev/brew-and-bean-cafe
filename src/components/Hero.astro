@@ -1,0 +1,65 @@
+---
+import { ArrowDown, Clock, MapPin } from "@lucide/astro";
+---
+
+<section id="home" class="flex overflow-hidden pb-16 pt-28 sm:pt-32 lg:min-h-[82svh] lg:items-center lg:pb-16 lg:pt-28">
+  <div class="section-shell grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+    <div class="reveal">
+      <p class="eyebrow">Your neighbourhood coffee escape</p>
+      <h1 class="mt-4 max-w-3xl font-display text-5xl font-bold leading-[1.04] text-espresso sm:text-6xl lg:text-[4.35rem]">
+        Good Coffee. Better Days.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-8 text-ink/74 sm:text-xl">
+        Freshly brewed coffee, warm waffles, comforting bites and a place worth slowing down for.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#menu"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3 font-extrabold text-cream shadow-soft transition hover:-translate-y-0.5 hover:bg-coffee"
+        >
+          Explore Menu
+          <ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <a
+          href="#visit"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-espresso/15 bg-white/50 px-6 py-3 font-extrabold text-espresso transition hover:-translate-y-0.5 hover:bg-white"
+        >
+          Visit Us
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-3 text-sm font-bold text-ink/72 sm:grid-cols-2">
+        <div class="flex items-center gap-3 rounded-2xl border border-espresso/10 bg-white/45 px-4 py-3">
+          <Clock size={19} class="text-caramel" aria-hidden="true" />
+          <span>Open Daily · 8 AM - 11 PM</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl border border-espresso/10 bg-white/45 px-4 py-3">
+          <MapPin size={19} class="text-sage" aria-hidden="true" />
+          <span>Hazratganj, Lucknow</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal relative">
+      <div class="absolute -left-4 top-8 hidden rounded-full bg-sage px-5 py-3 text-sm font-extrabold text-white shadow-soft sm:block">
+        Freshly brewed daily
+      </div>
+      <div class="absolute bottom-5 right-5 z-10 rounded-3xl border border-white/70 bg-cream p-5 shadow-lift">
+        <p class="font-display text-3xl font-bold text-espresso">20+</p>
+        <p class="text-sm font-bold text-ink/68">menu favourites</p>
+      </div>
+      <div class="overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-lift">
+        <img
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=86"
+          alt="Barista pouring latte art in a warm cafe"
+          width="1200"
+          height="1500"
+          loading="eager"
+          decoding="async"
+          class="h-[400px] w-full object-cover sm:h-[500px] lg:h-[530px]"
+        />
+      </div>
+    </div>
+  </div>
+</section>

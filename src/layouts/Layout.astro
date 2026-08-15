@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title = "Brew & Bean Cafe | Coffee, Waffles & Good Times",
+  description = "Discover freshly brewed coffee, waffles, sandwiches and desserts at Brew & Bean, a warm neighbourhood cafe in Lucknow."
+} = Astro.props;
+
+const canonicalUrl = "https://example.com/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: "Brew & Bean Cafe",
+  description,
+  email: "hello@brewandbean.in",
+  url: canonicalUrl,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Hazratganj",
+    addressLocality: "Lucknow",
+    addressRegion: "Uttar Pradesh",
+    addressCountry: "IN"
+  },
+  openingHours: "Mo-Su 08:00-23:00",
+  servesCuisine: ["Coffee", "Waffles", "Sandwiches", "Desserts"]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=82" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#F7F2EA" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="antialiased">
+    <slot />
+    <script>
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.remove("reveal-pending");
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+        );
+
+        revealItems.forEach((item) => {
+          if (item.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            item.classList.add("reveal-pending");
+          } else {
+            item.classList.add("is-visible");
+          }
+          observer.observe(item);
+        });
+
+        window.setTimeout(() => {
+          revealItems.forEach((item) => item.classList.remove("reveal-pending"));
+        }, 1800);
+      }
+    </script>
+  </body>
+</html>
